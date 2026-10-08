@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage rental tenants and track each property's progress.">
+  <title>Haven — Admin workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/rentals.css" rel="stylesheet">
+  <link href="css/admin.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="admin-sidebar">
+      <a class="brand" href="admin.html" aria-label="Haven admin home"><span class="brand-mark"><i class="bi bi-house-heart-fill"></i></span><span>haven<span class="brand-dot">.</span><small>ADMIN WORKSPACE</small></span></a>
+      <div class="workspace-label">MANAGEMENT</div>
+      <nav class="side-nav" aria-label="Admin navigation">
+        <a class="nav-link active" href="#overview"><i class="bi bi-grid-1x2"></i><span>Overview</span></a>
+        <a class="nav-link" href="#tenants"><i class="bi bi-people"></i><span>Tenants</span></a>
+        <a class="nav-link" href="#properties"><i class="bi bi-buildings"></i><span>House progress</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="help-card"><div class="help-icon"><i class="bi bi-info-circle"></i></div><strong>Admin workspace</strong><p>Add or remove tenant records and monitor occupancy and request progress for each house.</p><a class="text-button" href="index.html">Open full portal <i class="bi bi-arrow-up-right"></i></a></div>
+      <a class="profile-button admin-owner" href="index.html"><span class="avatar avatar-dark">AM</span><span class="profile-copy"><strong>Alex Morgan</strong><small>Property owner</small></span><i class="bi bi-box-arrow-up-right"></i></a>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="admin-menu-button" aria-label="Open menu"><i class="bi bi-list"></i></button>
+        <div class="breadcrumbs"><span>Workspace</span><i class="bi bi-chevron-right"></i><strong>Admin</strong></div>
+        <div class="topbar-actions"><span class="date-chip"><i class="bi bi-calendar3"></i><span id="admin-date"></span></span><a class="role-switch" href="index.html"><i class="bi bi-box-arrow-up-right"></i><span>Open tenant portal</span></a><span class="avatar avatar-green">AM</span></div>
+      </header>
+      <div class="page-wrap">
+        <div class="demo-banner"><i class="bi bi-info-circle-fill"></i><span><strong>Admin demo</strong> — tenant and property data is shared with the Haven portal and saved in this browser. This static demo does not provide secure accounts or server-side storage.</span></div>
+        <section id="overview" class="admin-section">
+          <div class="page-heading"><div><div class="eyebrow" id="admin-greeting-date"></div><h1>Admin workspace</h1><p>Manage residents and check how every house is doing.</p></div><div class="heading-actions"><button class="btn btn-primary" data-action="add-tenant"><i class="bi bi-person-plus"></i>Add tenant</button></div></div>
+          <div class="stats-grid" id="admin-stats"></div>
+        </section>
+        <section id="tenants" class="panel section-panel admin-section">
+          <div class="panel-heading admin-panel-heading"><div><h2>Tenant directory</h2><p>Add residents or remove a tenant when they move out.</p></div><button class="btn btn-primary" data-action="add-tenant"><i class="bi bi-person-plus"></i>Add tenant</button></div>
+          <div class="toolbar"><label class="search-box"><i class="bi bi-search"></i><input id="tenant-search" type="search" placeholder="Search by tenant, property, or unit…"></label><select class="filter-select" id="property-filter"><option value="all">All properties</option></select><span class="toolbar-spacer"></span><span class="admin-result-count" id="tenant-count"></span></div>
+          <div class="table-wrap"><table class="data-table admin-tenant-table"><thead><tr><th>Tenant</th><th>Property / unit</th><th>Contact</th><th>Monthly rent</th><th>Status</th><th>Action</th></tr></thead><tbody id="tenant-table"></tbody></table></div>
+        </section>
+        <section id="properties" class="admin-section">
+          <div class="split-heading admin-split-heading"><div><h2>House progress</h2><p>Occupancy and outstanding maintenance progress by property.</p></div><span class="admin-result-count" id="property-count"></span></div>
+          <div class="admin-property-grid" id="property-progress"></div>
+        </section>
+        <footer class="admin-footer">Haven Admin · Demo workspace <span>Changes sync with this browser's Haven portal.</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast-stack" id="admin-toast" aria-live="polite"></div>
+  <dialog class="app-dialog" id="tenant-dialog"><form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close"><i class="bi bi-x-lg"></i></button></form><div id="tenant-dialog-content"></div></dialog>
+  <script src="js/admin-app.js"></script>
+</body>
+</html>

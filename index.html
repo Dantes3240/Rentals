@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple rental management portal for landlords and tenants.">
+  <title>Haven — Rental management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/rentals.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Haven home"><span class="brand-mark"><i class="bi bi-house-heart-fill"></i></span><span>haven<span class="brand-dot">.</span><small>PROPERTY CARE</small></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" id="side-nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-spacer"></div>
+      <div class="help-card"><div class="help-icon"><i class="bi bi-chat-square-text"></i></div><strong>Need a hand?</strong><p>Our support team is just a message away.</p><button class="text-button" data-action="support">Visit help center <i class="bi bi-arrow-up-right"></i></button></div>
+      <div class="profile-button" id="profile-button"><span class="avatar avatar-dark">AM</span><span class="profile-copy"><strong id="profile-name">Alex Morgan</strong><small id="profile-role">Property owner</small></span><i class="bi bi-shield-lock"></i></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" data-action="menu" aria-label="Open menu"><i class="bi bi-list"></i></button>
+        <div class="breadcrumbs"><span>Workspace</span><i class="bi bi-chevron-right"></i><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="date-chip"><i class="bi bi-calendar3"></i><span id="today-date"></span></span>
+          <button class="icon-button notification-button" data-page="messages" aria-label="Open notifications"><i class="bi bi-bell"></i><span class="notification-dot"></span></button>
+          <a class="icon-button" href="admin.html" aria-label="Open admin workspace" title="Admin workspace"><i class="bi bi-buildings"></i></a>
+          <a class="role-switch" href="tenant.html"><i class="bi bi-person-circle"></i><span>Tenant portal</span></a>
+          <span class="avatar avatar-green" id="top-avatar">AM</span>
+        </div>
+      </header>
+      <div class="page-wrap">
+        <div class="demo-banner"><i class="bi bi-info-circle-fill"></i><span><strong>Interactive demo</strong> — changes are saved in this browser. Payments are simulated; connect a secure backend and payment provider before using this with real tenants.</span><button class="banner-close" data-action="dismiss-banner" aria-label="Dismiss notice"><i class="bi bi-x-lg"></i></button></div>
+        <div id="app-content" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <dialog class="app-dialog" id="app-dialog"><form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close"><i class="bi bi-x-lg"></i></button></form><div id="dialog-content"></div></dialog>
+  <script src="js/rental-app.js"></script>
+</body>
+</html>

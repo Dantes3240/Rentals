@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Private tenant portal to manage rent, receipts, requests, and messages.">
+  <title>Haven — Tenant portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/rentals.css" rel="stylesheet">
+  <link href="css/tenant.css" rel="stylesheet">
+</head>
+<body class="tenant-body">
+  <div class="tenant-app" id="tenant-app">
+    <aside class="sidebar tenant-sidebar" id="tenant-sidebar">
+      <a class="brand" href="#home" aria-label="Haven tenant home"><span class="brand-mark"><i class="bi bi-house-heart-fill"></i></span><span>haven<span class="brand-dot">.</span><small>RESIDENT PORTAL</small></span></a>
+      <div class="workspace-label">YOUR ACCOUNT</div>
+      <nav class="side-nav" aria-label="Tenant navigation">
+        <a class="nav-link active" href="#home" data-tenant-page="home"><i class="bi bi-house-door"></i><span>My home</span></a>
+        <a class="nav-link" href="#payments" data-tenant-page="payments"><i class="bi bi-credit-card"></i><span>Rent & receipts</span></a>
+        <a class="nav-link" href="#requests" data-tenant-page="requests"><i class="bi bi-tools"></i><span>My requests</span></a>
+        <a class="nav-link" href="#messages" data-tenant-page="messages"><i class="bi bi-chat-left-text"></i><span>Messages</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="help-card"><div class="help-icon"><i class="bi bi-shield-check"></i></div><strong>Your personal space</strong><p>Only your lease information, payments, requests, and messages are shown here.</p></div>
+      <button class="profile-button tenant-profile" id="tenant-profile" data-action="logout"><span class="avatar avatar-dark" id="profile-avatar">--</span><span class="profile-copy"><strong id="profile-name">Tenant</strong><small id="profile-property">Resident</small></span><i class="bi bi-box-arrow-right"></i></button>
+    </aside>
+    <main class="main-area tenant-main">
+      <header class="topbar"><button class="icon-button mobile-menu" data-action="menu" aria-label="Open menu"><i class="bi bi-list"></i></button><div class="breadcrumbs"><span>My account</span><i class="bi bi-chevron-right"></i><strong id="tenant-breadcrumb">My home</strong></div><div class="topbar-actions"><span class="date-chip"><i class="bi bi-calendar3"></i><span id="tenant-date"></span></span><button class="icon-button" data-action="notifications" aria-label="View messages"><i class="bi bi-bell"></i></button></div></header>
+      <div class="page-wrap tenant-page-wrap"><div class="demo-banner"><i class="bi bi-info-circle-fill"></i><span><strong>Tenant portal demo</strong> — enter your registered email to open that tenant’s personal account. This browser-only preview is not secure authentication.</span></div><div id="tenant-content" aria-live="polite"></div></div>
+    </main>
+  </div>
+  <section class="tenant-login-layer" id="tenant-login-layer" hidden>
+    <div class="tenant-login-card"><a class="brand login-brand" href="#home"><span class="brand-mark"><i class="bi bi-house-heart-fill"></i></span><span>haven<span class="brand-dot">.</span><small>RESIDENT PORTAL</small></span></a><div class="eyebrow">TENANT SIGN IN</div><h1>Welcome home.</h1><p>Sign in with the email address your landlord has on file. You’ll only see your own rental information.</p><form id="tenant-login-form"><div class="form-field"><label for="tenant-email">Email address</label><input id="tenant-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div><button class="btn btn-primary" type="submit">Continue to my account <i class="bi bi-arrow-right"></i></button><div class="login-error" id="login-error" role="alert"></div></form><div class="login-demo-note"><i class="bi bi-info-circle"></i><span>Demo sign-in checks the email only. Real tenant accounts require secure authentication and server-side access controls.</span></div></div>
+    </section>
+  <div class="toast-stack" id="tenant-toast" aria-live="polite"></div>
+  <dialog class="app-dialog" id="tenant-dialog"><form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close"><i class="bi bi-x-lg"></i></button></form><div id="tenant-dialog-content"></div></dialog>
+  <script src="js/tenant-app.js"></script>
+</body>
+</html>
