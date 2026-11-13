@@ -1,4 +1,4 @@
-# Haven Rental Management
+# DANTES Rental Management
 
 A responsive, static demo for managing rental properties and tenant services.
 
