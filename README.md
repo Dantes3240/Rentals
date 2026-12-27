@@ -1,15 +1,16 @@
 # DANTES Rental Management
 
-A responsive, static demo for managing rental properties and tenant services.
+A responsive web prototype for rental property operations and tenant workflows, built with static front-end pages and a lightweight Node preview server.
 
-## Pages
+## Overview
+- **Landlord / Owner Dashboard (`index.html`):** High-level property and operations view.
+- **Admin Workspace (`admin.html`):** Tenant directory and property progress tracking.
+- **Tenant Portal (`tenant.html`):** Rent status, receipts, maintenance requests, and messaging.
 
-- `index.html` — landlord/property-owner dashboard.
-- `admin.html` — tenant directory and property progress workspace.
-- `tenant.html` — tenant-only portal for rent, receipts, requests, and messages.
+## Tech Stack
+- Frontend: HTML, CSS, JavaScript (browser storage for prototype persistence)
+- Local Preview: Node.js (`preview-server.js`)
 
-## Run locally
-
-Open `index.html` in a browser, or start the local preview server with `node preview-server.js` and visit `http://localhost:8000`.
-
-Tenant, property, request, payment, and message demo data is saved in browser storage. Tenant sign-in currently checks the tenant's email only; this is not secure authentication and must not be used with real personal or payment information. A production version needs a server, authentication and authorization, a database, and a payment provider.
+## Run Locally
+```bash
+node preview-server.js
